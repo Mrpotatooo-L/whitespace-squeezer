@@ -1,1 +1,5 @@
-const fs=require("fs");const rawBytes=fs.readFileSync(0);const asLatin1=rawBytes.toString("latin1");const squeezed=asLatin1.replace(/[ \t\n\r\f\v]+/g," ");const trimmed=squeezed.replace(/^ | $/g,"");process.stdout.write(Buffer.from(trimmed,"latin1"));
+// Squeeze every run of whitespace on stdin down to a single space.
+import { readFileSync } from "node:fs";
+
+const text = readFileSync(0, "utf8");
+process.stdout.write(text.replace(/\s+/g, " "));
