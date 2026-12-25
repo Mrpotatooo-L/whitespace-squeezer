@@ -1,0 +1,1 @@
+const fs=require("fs");const rawBytes=fs.readFileSync(0);const asLatin1=rawBytes.toString("latin1");const squeezed=asLatin1.replace(/[ \t\n\r\f\v]+/g," ");const trimmed=squeezed.replace(/^ | $/g,"");process.stdout.write(Buffer.from(trimmed,"latin1"));
